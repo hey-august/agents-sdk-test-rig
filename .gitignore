@@ -1,0 +1,7 @@
+.claude/
+venv/
+swml-schema.json
+list.txt
+_test_agent_*.py
+__pycache__/
+*.pyc

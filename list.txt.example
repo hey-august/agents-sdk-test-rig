@@ -1,0 +1,9 @@
+# Paths to agent files to test (one per line)
+# Supports .mdx (extracts Python from code blocks) and .py files
+# Lines starting with # are ignored
+#
+# Examples:
+# /path/to/docs/_usecases/_Ai/_SimpleAIPhoneCall/_AgentsSDK.mdx
+# /path/to/docs/_usecases/_Ai/_FAQBot/_AgentsSDK.mdx
+# ./my-agent.py
+# ../other-project/agents/support-bot.py
