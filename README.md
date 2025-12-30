@@ -63,13 +63,39 @@ requirements.txt      # Python dependencies
 ## How It Works
 
 ```
-MDX/PY → extract code → strip .run()/.serve() → temp file
-                              ↓
-                    swaig-test --dump-swml (JSON validation)
-                              ↓
-                    validate_swml.py (schema validation)
-                              ↓
-                    swaig-test --list-tools → discover functions
-                              ↓
-                    swaig-test --exec <func> → test each function
+                        ┌─────────────────┐
+                        │  Agent Source   │
+                        │  (.mdx / .py)   │
+                        └────────┬────────┘
+                                 │
+                    ┌────────────┴────────────┐
+                    │                         │
+                    ▼                         ▼
+        ┌───────────────────┐     ┌───────────────────┐
+        │   ./test.sh       │     │   ./run.sh        │
+        │   (automated)     │     │   (manual)        │
+        └─────────┬─────────┘     └─────────┬─────────┘
+                  │                         │
+    ┌─────────────┼─────────────┐           │
+    │             │             │           │
+    ▼             ▼             ▼           ▼
+┌───────┐   ┌──────────┐   ┌────────┐   ┌────────────┐
+│ TEST 1│   │  TEST 2  │   │ TEST 3 │   │   TEST 4   │
+│ JSON  │──▶│  Schema  │──▶│ Funcs  │   │  Manual    │
+└───────┘   └──────────┘   └────────┘   └────────────┘
+    │             │             │             │
+    ▼             ▼             ▼             ▼
+  Parse       Validate      Execute       Human
+  check      vs schema    each func     testing
+
+┌────────────────────────────────────────────────────┐
+│ Test    │ Tool/Method           │ Catches          │
+├─────────┼───────────────────────┼──────────────────┤
+│ 1 JSON  │ swaig-test --dump-swml│ Syntax errors    │
+│ 2 Schema│ validate_swml.py      │ Invalid SWML     │
+│ 3 Funcs │ swaig-test --exec     │ Runtime errors   │
+│ 4 Manual│ ./run.sh + real call  │ Logic/UX issues  │
+└────────────────────────────────────────────────────┘
 ```
+
+See [docs/testing-workflow.md](docs/testing-workflow.md) for detailed diagrams.
